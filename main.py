@@ -12,11 +12,12 @@ Demonstrates end-to-end tool/function calling:
 import json
 import os
 import sys
+import time
 from typing import Any, Callable
 
 from dotenv import load_dotenv
 from google import genai
-from google.genai import types
+from google.genai import errors, types
 
 # ---------------------------------------------------------------------------
 # 1. Mock Databases & Python Tool Functions
@@ -169,7 +170,42 @@ TOOLS = types.Tool(
 # 3. Tool-Calling Loop
 # ---------------------------------------------------------------------------
 
-MODEL_NAME = "gemini-2.5-flash"
+MODEL_NAME = "gemini-3.1-flash-lite"
+FALLBACK_MODELS = [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash",
+    "gemini-3.6-flash",
+]
+
+
+def generate_with_retry(
+    client: genai.Client,
+    contents: list[types.Content],
+    config: types.GenerateContentConfig,
+) -> types.GenerateContentResponse:
+    """Call generate_content with fallback models and free-tier 429/503 retries."""
+    last_error: Exception | None = None
+    for model_name in FALLBACK_MODELS:
+        for attempt in range(1, 3):
+            try:
+                return client.models.generate_content(
+                    model=model_name,
+                    contents=contents,
+                    config=config,
+                )
+            except (errors.ClientError, errors.ServerError) as exc:
+                last_error = exc
+                if getattr(exc, "code", None) in (429, 503):
+                    print(
+                        f"\n[{model_name} returned {exc.code}] Trying next option..."
+                    )
+                    if exc.code == 429 and attempt == 1:
+                        time.sleep(5)
+                        continue
+                    break
+                raise
+    assert last_error is not None
+    raise last_error
 
 
 def run_tool_calling_agent(
@@ -200,11 +236,7 @@ def run_tool_calling_agent(
     )
 
     for turn in range(1, max_turns + 1):
-        response = client.models.generate_content(
-            model=MODEL_NAME,
-            contents=contents,
-            config=config,
-        )
+        response = generate_with_retry(client, contents, config)
 
         print(f"\n--- Raw API Response (Turn {turn}) ---")
         print(response.model_dump_json(indent=2, exclude_none=True))
