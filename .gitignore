@@ -1,0 +1,10 @@
+# Environment variables (never commit your API key!)
+.env
+
+# Python virtual environment & cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
