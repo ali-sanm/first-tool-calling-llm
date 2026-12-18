@@ -1,0 +1,86 @@
+[
+  {
+    "ticket_id": "T-101",
+    "subject": "Where is my keyboard order?",
+    "body": "Hi, I ordered a wireless mechanical keyboard (order A123) a few days ago. Can you tell me its current shipping status and when it will arrive?",
+    "customer_email": "alice@example.com",
+    "order_id": "A123"
+  },
+  {
+    "ticket_id": "T-102",
+    "subject": "Refund request for USB-C Docking Station",
+    "body": "My USB-C Docking Station (order B456) was delivered, but it doesn't fit my desk setup. Can I get a refund for it?",
+    "customer_email": "bob@example.com",
+    "order_id": "B456"
+  },
+  {
+    "ticket_id": "T-103",
+    "subject": "Want to cancel and refund my monitor",
+    "body": "Order C789 is still showing as processing. Since it hasn't shipped yet, am I eligible for a refund?",
+    "customer_email": "carol@example.com",
+    "order_id": "C789"
+  },
+  {
+    "ticket_id": "T-104",
+    "subject": "Charged twice on my credit card",
+    "body": "I checked my bank statement and noticed two identical charges for my recent purchase. Please fix this billing issue and send me an invoice.",
+    "customer_email": "bob@example.com",
+    "order_id": null
+  },
+  {
+    "ticket_id": "T-105",
+    "subject": "Headphones keep disconnecting on Bluetooth",
+    "body": "Ever since the latest firmware update, my Noise-Canceling Headphones crash and disconnect every 10 minutes on Windows 11. Is there a bug fix?",
+    "customer_email": "alice@example.com",
+    "order_id": "D101"
+  },
+  {
+    "ticket_id": "T-106",
+    "subject": "Refund on cancelled order E202",
+    "body": "I see order E202 was cancelled. Can you check if I can still request a refund on it?",
+    "customer_email": "dave@example.com",
+    "order_id": "E202"
+  },
+  {
+    "ticket_id": "T-107",
+    "subject": "Check all my open orders",
+    "body": "Hi there! I forgot my order numbers, could you look up my account and tell me the shipping status of all my orders?",
+    "customer_email": "alice@example.com",
+    "order_id": null
+  },
+  {
+    "ticket_id": "T-108",
+    "subject": "Missing package for order Z999",
+    "body": "I think my order Z999 is lost. Can you check its shipping status?",
+    "customer_email": "eve@example.com",
+    "order_id": "Z999"
+  },
+  {
+    "ticket_id": "T-109",
+    "subject": "App freezes when exporting CSV",
+    "body": "Every time I click Export in the dashboard, the app throws an error and freezes. Using Chrome on Windows.",
+    "customer_email": "carol@example.com",
+    "order_id": null
+  },
+  {
+    "ticket_id": "T-110",
+    "subject": "Do you offer student discounts?",
+    "body": "Hello, I'm a university student and wanted to ask if you have any academic pricing or bulk discount plans.",
+    "customer_email": "student@university.edu",
+    "order_id": null
+  },
+  {
+    "ticket_id": "T-111",
+    "subject": "Laptop stand delivery update",
+    "body": "Could you check the carrier and estimated delivery date for order F303?",
+    "customer_email": "carol@example.com",
+    "order_id": "F303"
+  },
+  {
+    "ticket_id": "T-112",
+    "subject": "URGENT: Unauthorized charge & legal notice",
+    "body": "I never authorized this account or any charge! Either refund everything immediately or my lawyer will contact you. Also my order maybe A123 or something else, I don't even know.",
+    "customer_email": "angry.user@example.com",
+    "order_id": null
+  }
+]
